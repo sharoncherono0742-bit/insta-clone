@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram · light mode</title>
+    <!-- Font Awesome 6 (free) for clean icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /* ----- reset & base ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+
+      body {
+        background: #fafafa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* main card – light Instagram wrapper */
+      .ig-container {
+        max-width: 935px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow:
+          0 8px 30px rgba(0, 0, 0, 0.05),
+          0 2px 8px rgba(0, 0, 0, 0.02);
+        overflow: hidden;
+        padding: 20px 24px 30px;
+        transition: all 0.2s;
+      }
+
+      /* ----- header (logo + actions) ----- */
+      .ig-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #efefef;
+        margin-bottom: 20px;
+      }
+
+      .ig-logo {
+        font-size: 26px;
+        font-weight: 350;
+        letter-spacing: -0.5px;
+        color: #262626;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .ig-logo i {
+        font-size: 28px;
+        color: #262626;
+      }
+      .ig-logo span {
+        font-weight: 600;
+        margin-left: 2px;
+      }
+
+      .ig-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: #262626;
+      }
+      .ig-actions i {
+        font-size: 24px;
+        cursor: default;
+        transition: color 0.1s;
+        color: #262626;
+      }
+      .ig-actions i:hover {
+        color: #8e8e8e;
+      }
+      .avatar-sm {
+        width: 28px;
+        height: 28px;
+        background: #c4c4c4;
+        border-radius: 50%;
+        display: inline-block;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23999"><circle cx="12" cy="8" r="4" /><path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/></svg>');
+        background-size: cover;
+        background-position: center;
+        background-color: #dbdbdb;
+      }
+
+      /* ----- stories row (light grey circles) ----- */
+      .stories-row {
+        display: flex;
+        gap: 18px;
+        padding: 6px 0 16px 0;
+        border-bottom: 1px solid #efefef;
+        margin-bottom: 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .stories-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .story-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #262626;
+        font-weight: 450;
+      }
+      .story-ring {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #dbdbdb;
+      }
+      .story-ring .avatar-placeholder {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #d0d0d0;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23aaa"><circle cx="12" cy="8" r="4" /><path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/></svg>');
+        background-size: 60%;
+        background-position: center 60%;
+        background-repeat: no-repeat;
+        background-color: #d8d8d8;
+      }
+      .story-ring.live {
+        border-color: #ff2f5e;
+        border-width: 2.5px;
+      }
+      .story-ring.create {
+        border: 2px dashed #b0b0b0;
+        background: #f4f4f4;
+      }
+      .story-ring.create .avatar-placeholder {
+        background: #f4f4f4;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23666"><path d="M12 4v16M4 12h16" stroke="%23666" stroke-width="2"/></svg>');
+        background-size: 30%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #f4f4f4;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+      }
+      .story-name {
+        max-width: 68px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+        color: #262626;
+      }
+
+      /* ----- feed post card ----- */
+      .feed-post {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #efefef;
+        margin-bottom: 24px;
+        overflow: hidden;
+      }
+
+      .post-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+      .post-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .post-avatar {
+        width: 34px;
+        height: 34px;
+        background: #d2d2d2;
+        border-radius: 50%;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23999"><circle cx="12" cy="8" r="4" /><path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/></svg>');
+        background-size: 70%;
+        background-position: center 60%;
+        background-repeat: no-repeat;
+        background-color: #dbdbdb;
+      }
+      .post-username {
+        font-weight: 600;
+        font-size: 14px;
+        color: #262626;
+      }
+      .post-location {
+        font-size: 11px;
+        color: #8e8e8e;
+        margin-top: 1px;
+      }
+      .post-more i {
+        font-size: 18px;
+        color: #262626;
+      }
+
+      /* post image (placeholder) */
+      .post-image {
+        width: 100%;
+        background: #eaeaea;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 320px;
+        background-image: linear-gradient(145deg, #e0e0e0 0%, #f0f0f0 100%);
+        color: #7a7a7a;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+        border-bottom: 1px solid #efefef;
+      }
+      .post-image .image-placeholder {
+        padding: 28px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .post-image i {
+        font-size: 40px;
+        color: #b0b0b0;
+      }
+
+      /* post actions (like, comment, share, save) */
+      .post-actions {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 16px 4px 16px;
+      }
+      .post-actions-left {
+        display: flex;
+        gap: 16px;
+      }
+      .post-actions-left i,
+      .post-actions-right i {
+        font-size: 24px;
+        color: #262626;
+        cursor: default;
+      }
+      .post-actions-left i:hover,
+      .post-actions-right i:hover {
+        color: #8e8e8e;
+      }
+
+      /* post likes & caption */
+      .post-likes {
+        padding: 0 16px 6px 16px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #262626;
+      }
+      .post-caption {
+        padding: 0 16px 10px 16px;
+        font-size: 14px;
+        color: #262626;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .post-caption strong {
+        font-weight: 600;
+        margin-right: 4px;
+      }
+      .post-comments {
+        padding: 0 16px 12px 16px;
+        font-size: 14px;
+        color: #8e8e8e;
+        font-weight: 400;
+      }
+      .post-timestamp {
+        padding: 0 16px 14px 16px;
+        font-size: 10px;
+        letter-spacing: 0.2px;
+        color: #8e8e8e;
+        border-bottom: 1px solid #efefef;
+      }
+
+      /* comment input (light) */
+      .comment-box {
+        display: flex;
+        align-items: center;
+        padding: 10px 16px;
+        gap: 12px;
+        background: #ffffff;
+      }
+      .comment-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+        color: #262626;
+        padding: 8px 0;
+      }
+      .comment-box input::placeholder {
+        color: #8e8e8e;
+        font-weight: 300;
+      }
+      .comment-box .post-btn {
+        color: #0095f6;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: default;
+      }
+      .comment-box .post-btn:hover {
+        color: #b3dffd;
+      }
+
+      /* second post (variation) */
+      .second-post .post-image {
+        background: #e6e6e6;
+        background-image: linear-gradient(130deg, #d9d9d9 0%, #ececec 100%);
+      }
+
+      /* suggestions / footer */
+      .suggestions-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0 6px 0;
+        font-size: 14px;
+        color: #8e8e8e;
+        border-top: 1px solid #efefef;
+        margin-top: 10px;
+      }
+      .suggestions-line span:last-child {
+        color: #262626;
+        font-weight: 500;
+        cursor: default;
+      }
+      .suggestion-avatars {
+        display: flex;
+        gap: 14px;
+        padding: 8px 0 4px 0;
+        flex-wrap: wrap;
+      }
+      .suggestion-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f8f8f8;
+        padding: 6px 14px 6px 10px;
+        border-radius: 40px;
+        border: 1px solid #ececec;
+      }
+      .suggestion-item .mini-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #cccccc;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23aaa"><circle cx="12" cy="8" r="4" /><path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/></svg>');
+        background-size: 70%;
+        background-position: center 60%;
+        background-repeat: no-repeat;
+        background-color: #d4d4d4;
+      }
+      .suggestion-item .suggestion-name {
+        font-size: 13px;
+        font-weight: 450;
+        color: #262626;
+      }
+      .suggestion-item .follow-btn {
+        color: #0095f6;
+        font-weight: 600;
+        font-size: 12px;
+        margin-left: 6px;
+        cursor: default;
+      }
+
+      .footer-note {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #c7c7c7;
+        text-align: center;
+        border-top: 1px solid #efefef;
+        padding-top: 18px;
+        letter-spacing: 0.3px;
+      }
+      .footer-note i {
+        margin: 0 4px;
+        color: #bdbdbd;
+      }
+
+      /* make it fully light */
+      .ig-container,
+      .feed-post,
+      .comment-box {
+        background: #ffffff;
+      }
+      /* consistent light borders */
+      .ig-header,
+      .stories-row {
+        border-color: #efefef;
+      }
+      input {
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ig-container">
+      <!-- header -->
+      <div class="ig-header">
+        <div class="ig-logo">
+          <i class="fab fa-instagram"></i>
+          <span>Instagram</span>
+        </div>
+        <div class="ig-actions">
+          <i class="far fa-compass"></i>
+          <i class="far fa-heart"></i>
+          <i class="far fa-paper-plane"></i>
+          <span class="avatar-sm"
+            ><img
+              src="profiles/pexels-ali-goode-2151511157-38436726.jpg"
+              alt=""
+              style="height: 34px; width: 34px; border-radius: 50%"
+          /></span>
+        </div>
+      </div>
+
+      <!-- stories -->
+      <div class="stories-row">
+        <div class="story-item">
+          <div class="story-ring create">
+            <div class="avatar-placeholder">
+              <img
+                src="profiles/pexels-ali-goode-2151511157-38436726.jpg"
+                alt=""
+                style="width: 54px; height: 54px; border-radius: 50%"
+              />
+            </div>
+          </div>
+          <span class="story-name">New</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="avatar-placeholder">
+              <img
+                src="profiles/pexels-efe-ersoy-393937500-38269622.jpg"
+                alt=""
+                style="width: 54px; height: 54px; border-radius: 50%"
+              />
+            </div>
+          </div>
+          <span class="story-name">Barbra</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring live">
+            <div class="avatar-placeholder">
+              <img
+                src="profiles/pexels-itslauravillela-30960152.jpg"
+                alt=""
+                style="width: 54px; height: 54px; border-radius: 50%"
+                :
+              />
+            </div>
+          </div>
+          <span class="story-name">G-I-F-T</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="avatar-placeholder">
+              <img
+                src="profiles/pexels-mutecevvil-36851845.jpg"
+                alt=""
+                style="width: 54px; height: 54px; border-radius: 50%"
+              />
+            </div>
+          </div>
+          <span class="story-name">sophy.v</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="avatar-placeholder">
+              <img
+                src="profiles/pexels-olaszkolda-38419793.jpg"
+                alt=""
+                style="width: 54px; height: 54px; border-radius: 50%"
+              />
+            </div>
+          </div>
+          <span class="story-name">Dimore</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="avatar-placeholder">
+              <img
+                src="profiles/26-280x180.jpg"
+                alt=""
+                style="width: 54px; height: 54px; border-radius: 50%"
+              />
+            </div>
+          </div>
+          <span class="story-name">Norman</span>
+        </div>
+      </div>
+
+      <!-- feed post 1 -->
+      <div class="feed-post">
+        <div class="post-header">
+          <div class="post-user">
+            <span class="post-avatar"
+              ><img
+                src="profiles/pexels-itslauravillela-30960152.jpg"
+                alt=""
+                style="width: 34px; height: 34px; border-radius: 50%"
+            /></span>
+            <div>
+              <div class="post-username">G-I-F-T</div>
+              <div class="post-location">New York, NY</div>
+            </div>
+          </div>
+          <div class="post-more"><i class="fas fa-ellipsis-h"></i></div>
+        </div>
+        <div class="post-image">
+          <div class="image-placeholder">
+            <i class="far fa-image"></i>
+            <span
+              ><img
+                src="profiles/pexels-eden-38385070.jpg"
+                alt=""
+                style="width: 460px; height: 460px"
+            /></span>
+          </div>
+        </div>
+        <div class="post-actions">
+          <div class="post-actions-left">
+            <i class="far fa-heart"></i>
+            <i class="far fa-comment"></i>
+            <i class="far fa-paper-plane"></i>
+          </div>
+          <div class="post-actions-right">
+            <i class="far fa-bookmark"></i>
+          </div>
+        </div>
+        <div class="post-likes">534 likes</div>
+        <div class="post-caption">
+          <strong>G-I-F-T</strong> Living in light mode today.
+        </div>
+        <div class="post-comments">View all 80 comments</div>
+        <div class="post-timestamp">2 HOURS AGO</div>
+        <div class="comment-box">
+          <input type="text" placeholder="Add a comment..." />
+          <span class="post-btn">Post</span>
+        </div>
+      </div>
+
+      <!-- feed post 2 -->
+      <div class="feed-post second-post">
+        <div class="post-header">
+          <div class="post-user">
+            <span class="post-avatar"
+              ><img
+                src="profiles/26-280x180.jpg"
+                alt=""
+                style="width: 34px; height: 34px; border-radius: 50%"
+            /></span>
+            <div>
+              <div class="post-username">Norman</div>
+              <div class="post-location">Lisbon, PT</div>
+            </div>
+          </div>
+          <div class="post-more"><i class="fas fa-ellipsis-h"></i></div>
+        </div>
+        <div class="post-image">
+          <div class="image-placeholder">
+            <i class="far fa-image"></i>
+            <span
+              ><img
+                src="profiles/pexels-efe-ersoy-393937500-38269622.jpg"
+                alt=""
+                style="width: 460px; height: 460px"
+            /></span>
+          </div>
+        </div>
+        <div class="post-actions">
+          <div class="post-actions-left">
+            <i class="far fa-heart"></i>
+            <i class="far fa-comment"></i>
+            <i class="far fa-paper-plane"></i>
+          </div>
+          <div class="post-actions-right">
+            <i class="far fa-bookmark"></i>
+          </div>
+        </div>
+        <div class="post-likes">1.5k likes</div>
+        <div class="post-caption">
+          <strong>Norman</strong> Exploring the nature. #lisbon
+        </div>
+        <div class="post-comments">View all 148 comments</div>
+        <div class="post-timestamp">5 HOURS AGO</div>
+        <div class="comment-box">
+          <input type="text" placeholder="Add a comment..." />
+          <span class="post-btn">Post</span>
+        </div>
+      </div>
+
+      <!-- suggestion row (light) -->
+      <div class="suggestions-line">
+        <span>Suggestions for you</span>
+        <span>See all</span>
+      </div>
+      <div class="suggestion-avatars">
+        <div class="suggestion-item">
+          <span class="mini-avatar"
+            ><img
+              src="profiles/20-280x180.jpg"
+              alt=""
+              style="width: 28px; height: 28px; border-radius: 50%"
+          /></span>
+          <span class="suggestion-name">sarah_designs</span>
+          <span class="follow-btn">Follow</span>
+        </div>
+        <div class="suggestion-item">
+          <span class="mini-avatar"
+            ><img
+              src="profiles/64-150x150.jpg"
+              alt=""
+              style="width: 28px; height: 28px; border-radius: 50%"
+          /></span>
+          <span class="suggestion-name">techpioneer</span>
+          <span class="follow-btn">Follow</span>
+        </div>
+        <div class="suggestion-item">
+          <span class="mini-avatar"
+            ><img
+              src="profiles/91-280x180.jpg"
+              alt=""
+              style="width: 28px; height: 28px; border-radius: 50%"
+          /></span>
+          <span class="suggestion-name">minimal.art</span>
+          <span class="follow-btn">Follow</span>
+        </div>
+      </div>
+
+      <!-- footer note -->
+      <div class="footer-note">
+        <i class="far fa-copyright"></i> 2026 INSTAGRAM FROM META
+        <span style="margin: 0 8px">·</span> LIGHT MODE
+      </div>
+    </div>
+  </body>
+</html>
